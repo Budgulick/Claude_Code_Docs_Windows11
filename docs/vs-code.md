@@ -525,9 +525,9 @@ When you install a plugin, choose the installation scope:
 * **Install for this project**: shared with project collaborators (project scope)
 * **Install locally**: only for you, only in this repository (local scope)
 
-Once the install finishes, a form asks for any of the plugin's [configuration options](https://code.claude.com/docs/en/plugins/components.md#user-configuration) that aren't set yet. To review or change the options later, click the gear icon on the plugin's row.
+Once the install finishes, a form asks for the plugin's required [configuration options](https://code.claude.com/docs/en/plugins/components.md#user-configuration) that aren't set yet and have no default. To set or change any option, click the gear icon on the plugin's row.
 
-Sensitive text fields are masked, and a secret you saved earlier shows **(unchanged)**. Leave the field blank to keep the saved value. After you save changes, the open sessions reload their plugins and the dialog shows **Restart Claude to apply plugin changes**.
+Sensitive text fields are masked, and a secret you saved earlier shows **(unchanged)**. Leave the field blank to keep the saved value. After you save changes in the form that the gear icon opens, the open sessions reload their plugins and the dialog shows **Restart Claude to apply plugin changes**.
 
 ### Uninstall plugins
 
