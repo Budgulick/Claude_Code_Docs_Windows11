@@ -760,8 +760,8 @@
     "llm-gateway-protocol.md": {
       "original_url": "https://code.claude.com/docs/en/llm-gateway-protocol",
       "original_md_url": "https://code.claude.com/docs/en/llm-gateway-protocol.md",
-      "hash": "db08d3f26b8e9b76db849db72707240cd4011fe87dfa5e43f6a9d267b810e206",
-      "last_updated": "2026-12-11T05:24:14.868581"
+      "hash": "6ae79fd218fc1ac03b30731a6223c1359c9b712a7317be2e4d50eb8ef04cebc4",
+      "last_updated": "2026-12-12T13:52:30.925584"
     },
     "llm-gateway-rollout.md": {
       "original_url": "https://code.claude.com/docs/en/llm-gateway-rollout",
@@ -1072,8 +1072,8 @@
     "pr-steward-troubleshooting.md": {
       "original_url": "https://code.claude.com/docs/en/pr-steward-troubleshooting",
       "original_md_url": "https://code.claude.com/docs/en/pr-steward-troubleshooting.md",
-      "hash": "738079bc7292e192cc792b730f26fce8e1c7026060e0086d98cce2c4ae5562ad",
-      "last_updated": "2026-12-11T05:24:42.590045"
+      "hash": "6eab315fdbeee392ec5d75ef4d626d3b60bca4a12a4108e443382bf8cd7fded2",
+      "last_updated": "2026-12-12T13:52:58.437860"
     },
     "prompt-caching.md": {
       "original_url": "https://code.claude.com/docs/en/prompt-caching",
@@ -1365,8 +1365,8 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-11T22:58:16.576686",
-    "fetch_duration_seconds": 125.948523,
+    "last_fetch_completed": "2026-12-12T13:53:23.949387",
+    "fetch_duration_seconds": 120.501205,
     "total_pages_discovered": 227,
     "pages_fetched_successfully": 228,
     "pages_failed": 0,
@@ -1376,7 +1376,7 @@
     "total_files": 227,
     "fetch_tool_version": "3.0"
   },
-  "last_updated": "2026-12-11T22:58:16.576700",
+  "last_updated": "2026-12-12T13:53:23.949416",
   "base_url": "https://raw.githubusercontent.com/Budgulick/Claude_Code_Docs_Windows11/main/docs/",
   "github_repository": "Budgulick/Claude_Code_Docs_Windows11",
   "github_ref": "main",
