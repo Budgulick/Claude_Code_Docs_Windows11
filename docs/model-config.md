@@ -282,6 +282,17 @@ When you pick a model with `/model` and your next session starts on something el
 * **Claude Code couldn't save your choice.** `/model` writes `model` to `~/.claude/settings.json`. If you can't write to that file, for example because another tool generates it or links it to a read-only copy, the model you chose lasts for the session and the next launch reads the old value. Set `model` in the tool that generates the file, or make the file writable. See [A change you made in Claude Code is lost in new sessions](https://code.claude.com/docs/en/settings.md#a-change-you-made-in-claude-code-is-lost-in-new-sessions).
 * **You resumed a session.** A session you resume with `claude --resume` or `--continue` usually [keeps the model it was using](#which-model-a-resumed-session-uses) rather than your current default.
 
+#### Claude Code switches back after you pick a model
+
+If you see a `Switched back to` message like the following, your cloud provider or [LLM gateway](https://code.claude.com/docs/en/llm-gateway) refused Claude Code's test request for the model you picked:
+
+```text theme={null}
+Switched back to Opus 4.8 because Opus 5.5 is not available to you on Amazon Bedrock
+API error: 403 ...
+```
+
+To use the model you picked, resolve the error at the end of the message, then pick it again or run `/model` with your provider's ID for it. For access and permissions, see the setup guide for [Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock.md), [Google Cloud's Agent Platform](https://code.claude.com/docs/en/google-vertex-ai.md), or [Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry.md).
+
 ## Restrict model selection
 
 Administrators can use `availableModels` in [managed or policy settings](https://code.claude.com/docs/en/managed-settings.md) to restrict which models users can select. Each entry matches one of these:
@@ -1121,8 +1132,6 @@ export ANTHROPIC_CUSTOM_MODEL_OPTION_DESCRIPTION="Custom deployment routed throu
 
 Claude Code lists the custom entry after the built-in entries, and any [`modelPicker`](https://code.claude.com/docs/en/settings-reference#modelpicker) rows you append come after it.
 
-Claude Code skips validation for the model ID set in `ANTHROPIC_CUSTOM_MODEL_OPTION`, so you can use any string your API endpoint accepts.
-
 When [`availableModels`](#restrict-model-selection) is set, include the custom model ID in the allowlist as well. Otherwise Claude Code filters the custom entry from the picker and rejects a `--model` selection of it like any other excluded model.
 
 A custom ID that embeds a family name, such as `my-gateway/claude-opus-5-5`, counts as a specific entry for that family and disables its wildcard, so also list the versions you intend to keep selectable. See [Merge behavior](#merge-behavior).
@@ -1194,7 +1203,7 @@ With the `[1m]` suffix, the pinned alias runs with the 1M context window.
 * Only append `[1m]` when the underlying model [supports 1M context](https://platform.claude.com/docs/en/build-with-claude/context-windows#context-window-sizes-by-model).
 * The suffix is read per variable, not per model. On Amazon Bedrock, Google Cloud's Agent Platform, and Microsoft Foundry, an Opus 4.6 or Sonnet 4.6 ID without `[1m]` in one variable uses 200K context even if another variable sets the same model with the suffix.
 
-When you set an `ANTHROPIC_DEFAULT_*_MODEL` variable, the `/model` picker shows one row for that model in place of the family's built-in rows, including any 1M context rows. To reach the 1M window without adding the suffix to that variable, your users run `/model opus[1m]`, and Claude Code applies the suffix to the model the variable names. `/model sonnet[1m]` works the same way.
+To reach the 1M window without adding the suffix to `ANTHROPIC_DEFAULT_OPUS_MODEL`, your users run `/model opus[1m]`, and Claude Code applies the suffix to the model the variable names. `/model sonnet[1m]` works the same way.
 
 > [!NOTE]
 >
@@ -1204,6 +1213,36 @@ When you set an `ANTHROPIC_DEFAULT_*_MODEL` variable, the `/model` picker shows 
 > * **Pinned models**: list the value you set in the model's `ANTHROPIC_DEFAULT_*_MODEL` variable
 >
 > Any `[1m]` suffix is stripped from both the allowlist entry and the requested model before matching.
+
+#### Hide older versions of a pinned model
+
+On Amazon Bedrock and Google Cloud's Agent Platform, the `/model` picker can list versions older than the one you pin with an `ANTHROPIC_DEFAULT_*_MODEL` variable. For example, if you pin `us.anthropic.claude-opus-4-8` on Amazon Bedrock, users on Claude Code v2.1.345 or later can also select **Opus 4.7** or **Opus 4.6 (1M context)**. The older versions can include ones you haven't enabled with your provider.
+
+By default, the picker hides the row for each newer version of the pinned model unless the session is using that version or started on it. To hide the older versions too, add the [`modelPicker`](https://code.claude.com/docs/en/settings-reference#modelpicker) key to your [managed settings](https://code.claude.com/docs/en/managed-settings.md) with its `replaceBuiltInOptions` field set to `true`. Then list the rows to show in the `options` field:
+
+* **Pinned models**: use the [alias](#model-aliases), such as `opus`
+* **Other models**: use your provider's model ID
+* **Fallbacks**: to keep [automatic model fallback](#automatic-model-fallback) working for models that have it, add your provider's IDs for the versions it needs. For example, add Opus 4.8 and Opus 5 if you haven't pinned Opus, and Sonnet 5 if you haven't pinned Sonnet.
+
+This example hides the older versions in a deployment that pins Fable, Opus, Sonnet, and Haiku:
+
+```json theme={null}
+{
+  "modelPicker": {
+    "replaceBuiltInOptions": true,
+    "options": [
+      { "model": "fable" },
+      { "model": "opus" },
+      { "model": "sonnet" },
+      { "model": "haiku" }
+    ]
+  }
+}
+```
+
+To confirm the change, run `/model` in a new session. The picker shows the **Default** row, rows from your list such as **opus**, and any other model the session is using.
+
+Users can still select a hidden model by its ID, for example with the `--model` flag. To block one, see [Restrict model selection](#restrict-model-selection).
 
 ### Customize pinned model display and capabilities
 
@@ -1274,7 +1313,11 @@ To stop the `[claude-code:unrecognized_model]` [diagnostic line](https://code.cl
 
 Overrides replace the built-in model IDs that back each entry in the `/model` picker. On Amazon Bedrock, `modelOverrides` entries take precedence over any inference profiles that Claude Code discovers automatically at startup. Claude Code passes values that are already provider-native, such as Amazon Bedrock inference profile ARNs or Microsoft Foundry deployment names, to the provider as-is.
 
-Overrides also apply when you pass an Anthropic model ID directly through `--model`, the `ANTHROPIC_MODEL` environment variable, or an `ANTHROPIC_DEFAULT_*_MODEL` environment variable. On Amazon Bedrock, Google Cloud's Agent Platform, and [Mantle](https://code.claude.com/docs/en/amazon-bedrock.md#use-the-mantle-endpoint), an Anthropic model ID with no `modelOverrides` entry resolves to the same provider-specific ID as the `/model` picker row for that version, when the provider supports that version. Mantle supports a subset of versions. For an Anthropic model ID outside that subset, Claude Code sends the raw ID to Mantle without mapping it, unless a `modelOverrides` entry covers it. Before v2.1.200, `--model` and the environment-variable values reached the provider as-is without going through the override map.
+#### Use `modelOverrides` with `--model` and `availableModels`
+
+Overrides also apply when you pass an Anthropic model ID directly through `--model`, the `ANTHROPIC_MODEL` environment variable, or an `ANTHROPIC_DEFAULT_*_MODEL` environment variable. Before v2.1.200, `--model` and the environment-variable values reached the provider as-is without going through the override map.
+
+On Amazon Bedrock, Google Cloud's Agent Platform, and [Mantle](https://code.claude.com/docs/en/amazon-bedrock.md#use-the-mantle-endpoint), an Anthropic model ID with no `modelOverrides` entry resolves to a provider-specific ID when the provider supports that model version. Mantle supports a subset of versions. For an Anthropic model ID outside that subset, Claude Code sends the raw ID to Mantle without mapping it, unless a `modelOverrides` entry covers it.
 
 `modelOverrides` works alongside `availableModels`. The allowlist is evaluated against the Anthropic model ID, not the override value, so an entry like `"opus"` in `availableModels` continues to match even when Opus versions are mapped to ARNs. When `enforceAvailableModels` is set in managed settings, the enforced Default resolves through `modelOverrides` from [managed settings](https://code.claude.com/docs/en/managed-settings.md#how-claude-code-combines-managed-sources) only. An admin's mapping, such as a version pinned to an inference profile ARN, is honored in the enforced Default. Overrides from user or project settings do not affect it.
 
