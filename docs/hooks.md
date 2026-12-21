@@ -3123,7 +3123,7 @@ When your `Stop` hook returns the following JSON, you see `Stop hook says: Pleas
 }
 ```
 
-When Claude returns [structured output](https://code.claude.com/docs/en/headless.md#get-structured-output) that matches your JSON schema, the turn ends. Your `Stop` hook runs, but it can't keep Claude working.
+When Claude returns [structured output](https://code.claude.com/docs/en/headless.md#get-structured-output) that matches your JSON schema, your `Stop` hook runs. The turn can end even if the hook blocks or returns `additionalContext`.
 
 ### StopFailure
 
@@ -4400,7 +4400,7 @@ This `Stop` hook verifies that all unit tests pass before allowing Claude to fin
         "hooks": [
           {
             "type": "agent",
-            "prompt": "Verify that all unit tests pass. Run the test suite and check the results. $ARGUMENTS",
+            "prompt": "Verify that all unit tests pass. Run `npm test` and check the results. $ARGUMENTS",
             "timeout": 120
           }
         ]

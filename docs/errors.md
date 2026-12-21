@@ -263,6 +263,8 @@ The following table lists error messages and the section or step for each.
 | `There's an issue with the selected model` | [Request errors](#theres-an-issue-with-the-selected-model) |
 | `The model ... is not available on your <provider> deployment` | Follow the fix in the message. |
 | `Switched to <fallback> because <model> is not available` | [When a model is not available to your account](https://code.claude.com/docs/en/model-config.md#when-a-model-is-not-available-to-your-account) |
+| `The requested model is not available from any serving location permitted for this request` | [Pin model versions on Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry.md#4-pin-model-versions) |
+| `<model> would run outside your AWS region` | [When a default model would run outside your region](https://code.claude.com/docs/en/amazon-bedrock.md#when-a-default-model-would-run-outside-your-region) |
 | `Model ... is not a recognized model id` | [Request errors](#model-is-not-a-recognized-model-id) |
 | `Model ... not found` | [Request errors](#model-not-found) |
 | `Couldn't confirm model ... with the API` | [Request errors](#couldnt-confirm-model-with-the-api) |
@@ -271,9 +273,13 @@ The following table lists error messages and the section or step for each.
 | `Auto mode needs a newer version of Claude Code` | [Request errors](#auto-mode-needs-a-newer-version-of-claude-code) |
 | `Claude Code ... does not support this model; version ... or newer is required` | [Request errors](#claude-code-does-not-support-this-model) |
 | `Claude Code ... or later is required for your organization` | [Request errors](#claude-code-does-not-support-this-model) |
+| `Not supported in this version of Claude Code` | [Version requirements under Model aliases](https://code.claude.com/docs/en/model-config.md#model-aliases) |
 | `Claude Code ... is older than the minimum version required by your organization's policy` | [Request errors](#claude-code-does-not-support-this-model) |
 | `Model ... is restricted by your organization's settings` | [Request errors](#model-is-restricted-by-your-organizations-settings) |
 | `Model ... is not available. Your organization restricts model selection.` | [Request errors](#model-is-restricted-by-your-organizations-settings) |
+| `In order to access this model, your organization or workspace must have data retention enabled` | [Switch to a model available under ZDR](https://code.claude.com/docs/en/zero-data-retention.md#switch-to-a-model-available-under-zdr) |
+| `data retention mode ... is not available for this model` | [Data retention on Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock.md#data-retention-on-amazon-bedrock) |
+| `Access to this model requires data sharing to be enabled` | [Data sharing on Agent Platform](https://code.claude.com/docs/en/google-vertex-ai.md#data-sharing-on-agent-platform) |
 | `Couldn't check whether your account can use this model` | [Setting your model](https://code.claude.com/docs/en/model-config.md#setting-your-model) |
 | `1M context is turned off` | [`CLAUDE_CODE_DISABLE_1M_CONTEXT` variable](https://code.claude.com/docs/en/model-config#turn-off-1m-context) |
 | `Can't switch to the default model` | [Request errors](#cant-switch-to-the-default-model) |
@@ -282,6 +288,7 @@ The following table lists error messages and the section or step for each.
 | `couldn't save it as your default` / `couldn't confirm it was saved as your default` | [Request errors](#couldnt-save-it-as-your-default) |
 | `Advisor is deprecated` / `Advisor turned off` / `The advisor is turned off` | [Advisor tool](https://code.claude.com/docs/en/advisor.md) |
 | `is less capable than the current main model` / `Advisor will not activate on the main model` / `cannot advise` | [Request errors](#advisor-is-less-capable-than-the-current-main-model) |
+| `<model> runs at standard speed · /fast switches to <model>` / `Staying on <model> for fast mode` | [Opus 5.6 and fast mode](https://code.claude.com/docs/en/fast-mode.md#opus-5-6-and-fast-mode) |
 | `Fast mode needs Vertex region global, us or eu` | [Use fast mode on Agent Platform](https://code.claude.com/docs/en/fast-mode.md#use-fast-mode-on-agent-platform) |
 | `thinking.type.enabled is not supported for this model` | [Request errors](#thinking-type-enabled-is-not-supported-for-this-model) |
 | `Effort '<level>' isn't available with thinking turned off on this model` | [Request errors](#effort-isnt-available-with-thinking-turned-off) |
@@ -294,6 +301,8 @@ The following table lists error messages and the section or step for each.
 | `API Error: 400 orphaned tool_result in conversation history` | [Request errors](#tool-use-or-thinking-block-mismatch) |
 | `API Error: 400 duplicate tool_use ID in conversation history` | [Request errors](#tool-use-or-thinking-block-mismatch) |
 | `Invalid data in redacted_thinking block` | [Request errors](#invalid-data-in-redacted-thinking-block) |
+| `Opus 5.6 has stronger safeguards that can block biology research` | [Setting your model](https://code.claude.com/docs/en/model-config.md#setting-your-model) |
+| `Claude can't use thinking from another organization` | [Preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#account-bound-thinking) |
 | `If other sessions work and this one keeps failing, start a new session` | [Retry unchanged, then without earlier thinking](https://code.claude.com/docs/en/llm-gateway-protocol.md#retry-unchanged-then-without-earlier-thinking), on the LLM gateway protocol page |
 | `[Unsupported tool content removed]` | [Request errors](#unsupported-tool-content-removed) |
 | `role 'system' must precede an 'assistant' message` | [Request errors](#role-system-must-precede-an-assistant-message) |
@@ -304,10 +313,12 @@ The following table lists error messages and the section or step for each.
 | `Claude Code is unable to respond to this request, which appears to violate our Usage Policy` | [Request errors](#usage-policy-refusal) |
 | `<model>'s safeguards flagged this message` | [Request errors](#safety-measures-flagged-a-cybersecurity-topic) |
 | `<model>'s safeguards flagged this session` | [Request errors](#safety-measures-flagged-a-cybersecurity-topic) |
+| `<model>'s cryptanalysis safeguards flagged this message` | [Fallback for cryptanalysis flags](https://code.claude.com/docs/en/model-config.md#fallback-for-cryptanalysis-flags) |
 | `The Cyber Verification Program is not available with the data retention setting of this session` | [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude) |
 | `<model>'s safeguards flagged an image in this session` / `The flag was for an image.` | Follow the fix in the message. |
 | `<model> has safety measures that flagged this message for a cybersecurity topic` | [Request errors](#safety-measures-flagged-a-cybersecurity-topic) |
 | `` Details: `[reasoning_extraction]` `` | [Request errors](#safeguards-flagged-a-request-for-claudes-reasoning) |
+| `` Details: `[cryptanalysis]` `` | [Model configuration](https://code.claude.com/docs/en/model-config.md#fallback-for-cryptanalysis-flags) |
 | `API Error: Output blocked by content filtering policy` | [Request errors](#output-blocked-by-content-filtering-policy) |
 | `Installation was killed before it could finish (exit code 137)` | [Troubleshoot installation and login](https://code.claude.com/docs/en/troubleshoot-install.md#installation-was-killed-before-it-could-finish) |
 | `The connection dropped while downloading the update` | [Troubleshoot installation and login](https://code.claude.com/docs/en/troubleshoot-install.md#the-connection-dropped-while-downloading-the-update) |
@@ -397,6 +408,11 @@ The following table lists error messages and the section or step for each.
 | `Could not find merge-base with <branch>` | [Command-line errors](#could-not-find-merge-base-with-the-base-branch) |
 | `Your checkout has no branches (detached HEAD only)` | [Command-line errors](#your-checkout-has-no-branches) |
 | `but its shell has moved to`, from `/code-review ultra` or `/ultrareview` | Start a new session in the repository you want reviewed. |
+| `/big-bets needs auto mode` | [Auto mode](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode) |
+| `/big-bets isn't available on your plan` / `/big-bets isn't available on Standard seats` / `/big-bets isn't available for your account yet` / `/big-bets needs a Max, Ultra, or Enterprise plan, or a Premium Team seat` | [Find high-value work with `/big-bets`](https://code.claude.com/docs/en/claude-code-on-the-web#big-bets) |
+| `Ask your admin to turn on /big-bets` | [Find high-value work with `/big-bets`](https://code.claude.com/docs/en/claude-code-on-the-web#big-bets) |
+| `Your organization doesn’t allow this upload`, from `/big-bets` | [Find high-value work with `/big-bets`](https://code.claude.com/docs/en/claude-code-on-the-web#big-bets) |
+| `/big-bets couldn’t start` / `/big-bets seems to have stopped` / `/big-bets ended without a results link` | [Find high-value work with `/big-bets`](https://code.claude.com/docs/en/claude-code-on-the-web#big-bets) |
 | `Ultrareview clones <owner>/<repo> in the cloud with the GitHub account connected to your Claude account, and none is connected` | [Command-line errors](#no-github-account-is-connected-to-your-claude-account) |
 | `Your connected GitHub account can't see <owner>/<repo>` | [Command-line errors](#your-connected-github-account-cant-see-the-repository) |
 | `The GitHub App preflight failed transiently (network or service hiccup) — retry in a moment to start from GitHub instead` | [Command-line errors](#the-github-app-preflight-failed-transiently) |
@@ -429,9 +445,12 @@ The following table lists error messages and the section or step for each.
 | `--desktop requires signing in with a Claude account` | [Coming from the CLI?](https://code.claude.com/docs/en/desktop.md#coming-from-the-cli) |
 | `Skill usage reports are not available on this connection.` | [Command-line errors](#skill-usage-reports-are-not-available-on-this-connection) |
 | `Custom output styles can't be selected over Remote Control or from a relayed message` | [Command-line errors](#custom-output-styles-cant-be-selected-over-remote-control) |
+| `didn’t start. To run it, type it yourself` / `/subtask only runs when you type it yourself in this session` | Type the command yourself in the terminal or the Claude mobile app. See [Remote Control limitations](https://code.claude.com/docs/en/remote-control.md#limitations). |
+| `/plan didn't start. Type it yourself in a session that only your account can send to`, in a cloud session | Start a new session at [claude.ai/code](https://claude.ai/code) and type `/plan` there. |
 | `Output styles are saved to local settings (.claude/settings.local.json), which this session doesn't load` | [Command-line errors](#output-styles-are-saved-to-local-settings-which-this-session-doesnt-load) |
 | `/recap only runs when you ask for it yourself in this session` | [Command-line errors](#recap-only-runs-when-you-ask-for-it-yourself) |
 | `/feedback is disabled by your organization's policy`, or the same for `/bug` or `/share` | [Command-line errors](#feedback-is-disabled-by-your-organizations-policy) |
+| `this computer's history stays with an organization's sign-in` | Unset any other [credential or cloud provider setting](https://code.claude.com/docs/en/authentication.md#authentication-precedence) and any [gateway](https://code.claude.com/docs/en/gateways.md) setting. Then sign in to the Claude Enterprise organization whose policy caused the message. |
 | `Couldn't read loop.md` | [Customize the default prompt with loop.md](https://code.claude.com/docs/en/scheduled-tasks.md#customize-the-default-prompt-with-loop-md) |
 | `Sandbox settings not changed: <path> couldn't be updated` | [Troubleshoot Bash sandboxing](https://code.claude.com/docs/en/sandbox-troubleshooting.md#sandbox-settings-not-changed) |
 | `Voice mode is turned off by` / `Voice mode is turned on by` | [Settings precedence](https://code.claude.com/docs/en/settings.md#settings-precedence) |
@@ -505,6 +524,7 @@ The following table lists error messages and the section or step for each.
 | `No file was sent: the first time that Claude Code sends a file to a connector` | [Approve files sent to a connector](https://code.claude.com/docs/en/mcp.md#approve-files-sent-to-a-connector) |
 | `No file was sent: an organization policy doesn't allow sending files to claude.ai connectors` / `Your organization's settings don't allow sending files to connectors` | [Send files to a connector](https://code.claude.com/docs/en/mcp.md#send-files-to-a-connector) |
 | `MCP server "<name>" is disabled — re-enable it via /mcp to use its tools` | [Tool errors](#mcp-server-is-disabled) |
+| `MCP server "<name>" has stopped. Call one of its tools or reconnect it.` | [Stdio servers that exit or fail to start](https://code.claude.com/docs/en/mcp.md#stdio-servers-that-exit-or-fail-to-start) |
 | `Computer use is disabled by your organization's policy` / `Couldn't verify your organization's policy for computer use` / `Computer use is off because Claude Code couldn’t read your organization’s app list` | If the message names a fix, follow it. For the Team and Enterprise requirements, see [Computer use](https://code.claude.com/docs/en/computer-use.md). |
 | `MCP server "<name>" tool "<tool>" timed out after <N>s. The server asked the user a question, and no answer came before the time limit.` | [Tool errors](#mcp-tool-call-timed-out-with-the-servers-question-unanswered) |
 | `The tool "<tool>" could not complete because it requires the user to open a URL` | [Respond to MCP elicitation requests](https://code.claude.com/docs/en/mcp.md#respond-to-mcp-elicitation-requests) |
@@ -516,10 +536,12 @@ The following table lists error messages and the section or step for each.
 | `<path> is outside <dirs>; the permissions.blockWritesOutsideWorkingDirectories setting blocks writes outside the working directories` | [Tool errors](#setting-blocks-writes-outside-the-working-directories) |
 | `<path>: Writes outside the working directories are blocked (permissions.blockWritesOutsideWorkingDirectories)` | [Tool errors](#setting-blocks-writes-outside-the-working-directories) |
 | `Writes to Claude Code settings files are blocked while permissions.blockWritesOutsideWorkingDirectories is on` | [Tool errors](#writes-to-claude-code-settings-files-are-blocked) |
+| `This edit changes the frontmatter of a protected file`, in auto mode | If the edit keeps failing, edit the [protected file's](https://code.claude.com/docs/en/permission-modes.md#protected-paths) frontmatter yourself. |
 | `This call was refused: it, or a script it names, holds or reads the account's email address` | Ask Claude to retry without the address. This refusal isn't a security boundary |
 | `cannot contain null bytes (\0)` | [Tool errors](#path-cannot-contain-null-bytes) |
 | `Path contains null bytes` | [Tool errors](#path-cannot-contain-null-bytes) |
 | `command contains the invisible character U+FEFF (byte order mark) or U+180E (Mongolian vowel separator), and was not run` | [Tool errors](#command-contains-an-invisible-character) |
+| `not run: a file here has the name of this option` | Rerun the command with the fix in the message, such as `./*` in place of `*`. |
 | `This command's variables and substitutions expand to more text than the permission check reads, so it was not run` | Ask Claude to use fewer or shorter variables and substitutions. |
 | `This call was not run. Claude Code could not confirm that the shell is back in the directory`, from v2.1.323 | [Tool errors](#command-approved-before-a-restart-was-not-run) |
 | `File is too large to read as an image (the limit is 128MB)` | [Tool errors](#file-is-too-large-to-read-as-an-image) |
@@ -535,11 +557,14 @@ The following table lists error messages and the section or step for each.
 | `Sandbox is required but failed to initialize: <reason>` | [Troubleshoot Bash sandboxing](https://code.claude.com/docs/en/sandbox-troubleshooting.md#commands-refused-with-sandbox-is-required) |
 | `too long for macOS, which limits their total size` / `one path in the sandbox's rules is longer than macOS accepts` | Follow the fix in the message, such as shortening a path list or removing unused git worktrees. |
 | `Sandbox is required (sandbox.failIfUnavailable) and stopped being available in this session: <reason>` | [Troubleshoot Bash sandboxing](https://code.claude.com/docs/en/sandbox-troubleshooting.md#commands-refused-with-sandbox-is-required) |
+| `its settings require a command sandbox, and none is available there`, in a cloud session | Set up the [sandbox prerequisites](https://code.claude.com/docs/en/sandbox-setup.md#set-up-linux-and-wsl2) on the Linux computer that the message names, then restart Claude Code there. |
+| `does not let a cloud session write into a folder that Windows or PowerShell runs code from` | Make the change yourself on the computer that the message names. |
 | `For AWS STS and IAM the sandbox signs only GetCallerIdentity` | See this message's row in [Troubleshoot Bash sandboxing](https://code.claude.com/docs/en/sandbox-troubleshooting.md#connection-blocked-by-network-allowlist). |
 | `This command matches a sandbox exclusion but ran in the sandbox` | [`sandbox.excludedCommands`](https://code.claude.com/docs/en/settings-reference#sandbox-excludedcommands) |
 | `Script execution timed out after 30000ms without yielding`, from a workflow | Ask Claude to fix the part of the [script](https://code.claude.com/docs/en/workflows.md) that runs for 30 seconds without awaiting anything. |
 | `could not apply the sandbox's protections to this session's worktree` | [Sandbox settings](https://code.claude.com/docs/en/settings-reference.md#sandbox-settings) |
 | `Cannot create worktree "<name>": git could write outside this repository` | [Claude Code refuses to use a worktree](https://code.claude.com/docs/en/worktrees.md#claude-code-refuses-to-use-a-worktree) |
+| `Cannot enter worktree` / `Cannot enter an existing worktree` | [EnterWorktree tool behavior](https://code.claude.com/docs/en/tools-reference.md#enterworktree-tool-behavior) |
 | `The session was not moved: <path> leads to another folder through a symlink` | [Claude Code refuses to use a worktree](https://code.claude.com/docs/en/worktrees.md#claude-code-refuses-to-use-a-worktree) |
 | `No worktree was made or entered, because this session didn't start with the repository at <path>`, in a self-hosted environment | To work without a worktree, ask Claude to `cd` to the repository. To work in a worktree, ask Claude to run `git worktree add` and `cd` to the new worktree. |
 | `pkill: refusing to run` | [Tool errors](#pkill-pattern-matches-the-claude-code-process) |
@@ -561,6 +586,7 @@ The following table lists error messages and the section or step for each.
 | `Refusing to write <path>: its parent-directory symlink resolution changed after permission was checked` / `Refusing to write <path>: it is a symbolic link. Write to the link's target path instead` | [Tool errors](#refusing-after-a-symlink-changed) |
 | `Refusing to write through symlink: <path>` / `Refusing to write into symlinked directory: <path>` | [Tool errors](#refusing-after-a-symlink-changed) |
 | `Refusing to write <path>: where it leads on disk could not be determined` / `Refusing to read <path>: where it leads on disk could not be determined` | [Tool errors](#refusing-after-a-symlink-changed) |
+| `Cannot use '<path>': it is or leads to a device or process file` | Give Claude a path that doesn't lead into `/proc` or `/dev`. |
 | `Refusing to search <path>: a path one of its Read deny rules is written through changed while the search was being prepared` / `Refusing to search <path>: it could not be opened` | [Tool errors](#refusing-after-a-symlink-changed) |
 | `can't be verified and was not run` / `Claude can't use tools in its working folder` / `Claude couldn't use a tool in its working folder` | If it keeps happening, start a new session in the place the message suggests. |
 | `its permission check expired before it ran (too many concurrent file operations)` / `ripgrep was found only by name on PATH` | [Tool errors](#refusing-after-a-symlink-changed) |
@@ -615,6 +641,7 @@ The following table lists error messages and the section or step for each.
 | `kept <id> — its worktree is still at <path>` | [Background session errors](#worktree-has-commits-that-are-not-pushed-anywhere) if the message's next line mentions unpushed commits, otherwise [What deleting a session removes](https://code.claude.com/docs/en/agent-view.md#what-deleting-a-session-removes) |
 | `kept <id> — <n> unpushed commits on <branch>` | [Background session errors](#worktree-has-commits-that-are-not-pushed-anywhere) |
 | `kept <id> — worktree has commits that are not pushed anywhere` | [Background session errors](#worktree-has-commits-that-are-not-pushed-anywhere) |
+| `Couldn't remove worktree` | [Clean up worktrees](https://code.claude.com/docs/en/worktrees.md#clean-up-worktrees) |
 | `Worktree kept at` with `another Claude Code session (...) is running in it` | [Clean up worktrees](https://code.claude.com/docs/en/worktrees.md#clean-up-worktrees) |
 | `is mounted in the worktree` / `has something mounted at` | Unmount the disk or folder that's mounted inside the worktree, then try again. |
 | `terminal host process died — press Enter to restart` / `This session's terminal host process died` | [Background session errors](#terminal-host-process-died) |
@@ -662,6 +689,7 @@ The following table lists error messages and the section or step for each.
 | `Claude Code on <host> stopped when its sign-in ended` / `Claude Code on <host> stopped when its sign-in expired`, in an SSH session in the Desktop app | [Task stopped while you were away](https://code.claude.com/docs/en/desktop-ssh-troubleshooting.md#limits-while-desktop-is-disconnected) |
 | `<host> doesn’t have this conversation` / `<host> doesn’t have this conversation right now`, in an SSH session in the Desktop app | [Error cards in a session](https://code.claude.com/docs/en/desktop-ssh-troubleshooting.md#ssh-session-stops-or-fails-to-start) |
 | `Claude no longer has the earlier messages`, in an SSH session in the Desktop app | Select **Start fresh**, or send your next message, which starts fresh. |
+| `Couldn’t remove <folder>, so Claude still has access to it`, in the Desktop app | If the message doesn't give a step, see [Add or remove folders in a session](https://code.claude.com/docs/en/desktop.md#add-folders-to-a-session). |
 | `Couldn’t create a worktree on <host>`, in an SSH session in the Desktop app | Check the card's details for the cause, then select **Try again** or send a message. |
 | `Couldn’t start Claude Code on the remote host` / `Claude Code is missing on the remote host`, in an SSH session in the Desktop app | Select **Try again**, or send your message again, to reinstall Claude Code on the remote machine. |
 | `Could not locate the Claude CLI on PATH` | [Wrapper and IDE errors](#could-not-locate-the-claude-cli-on-path) |
@@ -682,6 +710,7 @@ The following table lists error messages and the section or step for each.
 | `Agent descriptions are over the 15.0k-token limit` | [Configuration warnings](#agent-descriptions-are-over-the-15000-token-limit) |
 | `agent descriptions are too long` | [Configuration warnings](#agent-descriptions-are-over-the-15000-token-limit) |
 | `declares type "claudeai-proxy", which only claude.ai connectors use` | Remove the entry from your MCP config. See [Use MCP servers from claude.ai](https://code.claude.com/docs/en/mcp.md#use-mcp-servers-from-claude-ai). |
+| `Debug log not written to <path>` | Follow the fix in the message, such as restarting with a different `--debug-file` path. |
 | `hook needs quotes around a path with a space` | [Configuration warnings](#hook-needs-quotes-around-a-path-with-a-space) |
 | `Instruction file not loaded` | [Configuration warnings](#instruction-file-not-loaded) |
 | `~/.claude/CLAUDE.md and ~/.claude/rules no longer load here because CLAUDE_CONFIG_DIR is set` / `~/.claude/CLAUDE.md no longer loads` | Add `@~/.claude/CLAUDE.md` to the `CLAUDE.md` file in your [`CLAUDE_CONFIG_DIR`](https://code.claude.com/docs/en/env-vars#variables) directory, and make that directory's `rules` folder a symlink to `~/.claude/rules` to keep your rules. |
@@ -711,6 +740,7 @@ The following table lists error messages and the section or step for each.
 | `Your organization's managed settings (allowedProviders) leave no sign-in you can use here` | [`allowedProviders`](https://code.claude.com/docs/en/settings-reference#allowedproviders) |
 | `MCP server <name> is blocked by enterprise managed policy` | [Configuration warnings](#mcp-server-is-blocked-by-enterprise-managed-policy) |
 | `"<name>" is a reserved MCP server name and was not loaded` | [Configuration warnings](#mcp-server-name-is-reserved) |
+| `Server "<name>" isn't used: anyone on this machine may have written <file>` | Follow the fix in the message. |
 | `Managed MCP server "<name>" was ignored` / `Managed MCP server was ignored` | [What a managed server entry can contain](https://code.claude.com/docs/en/managed-mcp.md#what-an-entry-can-contain) |
 | `Managed settings document could not be parsed as a JSON object; none of its settings are in effect. Fix or remove it.` | [Configuration warnings](#managed-settings-document-could-not-be-parsed) |
 | `Your organization's policy could not be read, so this session cannot run a turn.` | Send the error to your administrator. |
@@ -2120,9 +2150,7 @@ Issuer mismatch in authorization response (RFC 9207): expected "https://auth.exa
 
 * Try the sign-in again from `/mcp`
 * If the error repeats, report it to the server operator. The fix is server-side: the authorization server must return the same issuer in the `iss` parameter that it advertises in its metadata
-* To connect while the server is being fixed, start Claude Code with [`MCP_SDK_GENERATION=v1`](https://code.claude.com/docs/en/env-vars), whose [runtime](https://code.claude.com/docs/en/mcp.md#mcp-client-runtimes) doesn't run this check. This removes a protection against mix-up attacks, so prefer the server-side fix
-
-Before v2.1.232, Claude Code used the v2 runtime only in a gradual rollout or when you set `MCP_SDK_GENERATION=v2`.
+* To connect while the server is being fixed, start Claude Code with [`MCP_SDK_GENERATION=v1`](https://code.claude.com/docs/en/env-vars), which [turns this check off](https://code.claude.com/docs/en/mcp.md#compatibility-mode), and sign in again. You then lose a protection against mix-up attacks for every server, and token requests can go over plain HTTP, so prefer the server-side fix
 
 ### Stopped an OAuth request
 
@@ -2139,9 +2167,16 @@ Stopped an OAuth request: https://auth.example.com redirected it more than 5 tim
 
 ### Refusing to send credentials to non-https token endpoint
 
-On the [v2 runtime](https://code.claude.com/docs/en/mcp.md#mcp-client-runtimes), Claude Code sends an [MCP OAuth](https://code.claude.com/docs/en/mcp.md#authenticate-with-remote-mcp-servers) token request only to a token endpoint served over HTTPS or at `localhost`, `*.localhost`, `127.0.0.1`, or `::1`. This message means the server's token endpoint uses `http://` at another address, so Claude Code stopped before sending the request. That happens after the browser sign-in, so the browser step succeeds first, and again whenever Claude Code refreshes the server's token.
+On the [v2 runtime](https://code.claude.com/docs/en/mcp.md#mcp-client-runtimes), Claude Code by default sends an [MCP OAuth](https://code.claude.com/docs/en/mcp.md#authenticate-with-remote-mcp-servers) token request only to a token endpoint served over HTTPS or at these addresses:
 
-In its full form, the message comes from the MCP SDK and quotes the token endpoint it refused. In the debug log, it follows `Error during auth completion:` for a sign-in or `Token refresh failed:` for a refresh. In your shell, `claude mcp login <name>` prints it after `Couldn't complete authentication for "<name>":`, and in a session, `/mcp` shows it under the server's menu:
+* `localhost`
+* `*.localhost`
+* `127.0.0.1`
+* `::1`
+
+This message means the server's token endpoint uses `http://` at another address, so Claude Code stopped before sending the request. That happens after the browser sign-in, so the browser step succeeds first, and again whenever Claude Code refreshes the server's token.
+
+At sign-in, `claude mcp login <name>` prints the message after `Couldn't complete authentication for "<name>":`, and `/mcp` shows it under the server's menu:
 
 ```text theme={null}
 Refusing to send credentials to non-https token endpoint 'http://192.168.1.50:8123/oauth/token'. OAuth token requests MUST use TLS (localhost / *.localhost / 127.0.0.1 / ::1 are exempt).
@@ -2154,7 +2189,7 @@ Other errors from the MCP SDK take the same shape for such a server. The redacte
 **What to do:**
 
 * Serve that token endpoint over HTTPS, for example by putting the server behind a reverse proxy or tunnel that terminates TLS and configuring the server to advertise the `https://` address
-* To connect without changing the server, start Claude Code with [`MCP_SDK_GENERATION=v1`](https://code.claude.com/docs/en/env-vars), whose [runtime](https://code.claude.com/docs/en/mcp.md#mcp-client-runtimes) doesn't apply this rule and sends the token request over plain HTTP. That choice lasts until you exit and applies to every server. The v1 runtime also skips the [issuer check](#issuer-mismatch-in-authorization-response), so prefer serving the endpoint over HTTPS
+* To connect without changing the server, start Claude Code with [`MCP_SDK_GENERATION=v1`](https://code.claude.com/docs/en/env-vars), so that the token request [can go over plain HTTP](https://code.claude.com/docs/en/mcp.md#compatibility-mode), and sign in again. Credentials can then cross the network unencrypted, and a sign-in to any of your servers can continue past the [issuer check](#issuer-mismatch-in-authorization-response), so prefer serving the endpoint over HTTPS
 
 Before v2.1.348, Claude Code also refused an `http://` token endpoint at `*.localhost`.
 
@@ -3162,7 +3197,7 @@ Model "claude-opus-4-8" is restricted by your organization's settings. Using cla
 
 Typing `/model <name>` for a restricted model is rejected and the session keeps its current model. For a model disabled in the admin console, the rejection reads `Model '<name>' is restricted by your organization's settings. Run /model to choose a different model.` For a model that managed settings exclude, it reads `Model '<name>' is not available. Your organization restricts model selection.`
 
-A notice prefixed with an agent, skill, or command name means the restriction applied to that [subagent's requested model](https://code.claude.com/docs/en/sub-agents.md#choose-a-model): the subagent runs on the substituted model and your session's model is unchanged. Before v2.1.223, Claude Code showed the notice only for subagents launched with the Agent tool.
+If the notice starts with a [subagent](https://code.claude.com/docs/en/sub-agents.md#choose-a-model), skill, or command name, only that one runs on the replacement model. Your session keeps its model.
 
 Claude Code treats a model family alias, one of `opus`, `sonnet`, `haiku`, or `fable`, as a request for that family rather than for its newest version. On the Anthropic API and on [Claude Platform on AWS](https://code.claude.com/docs/en/claude-platform-on-aws.md), a restricted family alias resolves to the newest version of the family that your organization's settings permit, and the substitution notice names that version. Claude Code rejects `/model <alias>` only when every version of the family is restricted. Before v2.1.205, a family alias was substituted or rejected based on its newest version alone, even when an older version of the same family was allowed.
 
@@ -3437,7 +3472,10 @@ The model's safety measures flagged content in the conversation as a cybersecuri
 API Error: Opus 4.8's safeguards flagged this message. Our intentionally broad safeguards allow us to deliver more capabilities faster, but can sometimes flag legitimate cybersecurity work. Send feedback with /feedback or learn more: https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude
 ```
 
-If the message includes the line `` Details: `[reasoning_extraction]` ``, see [Safeguards flagged a request for Claude's reasoning](#safeguards-flagged-a-request-for-claudes-reasoning).
+If the message includes one of these lines, see the section for that flag:
+
+* `` Details: `[reasoning_extraction]` ``: [Safeguards flagged a request for Claude's reasoning](#safeguards-flagged-a-request-for-claudes-reasoning)
+* `` Details: `[cryptanalysis]` ``: [Fallback for cryptanalysis flags](https://code.claude.com/docs/en/model-config.md#fallback-for-cryptanalysis-flags)
 
 This message links to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude), which grants access for legitimate cybersecurity work. Models with [automatic model fallback](https://code.claude.com/docs/en/model-config.md#automatic-model-fallback) print a different message; on Opus 5.5 and Sonnet 5.5 it opens with `<model>'s safeguards flagged this session`. That section also covers when Claude Code switches models instead.
 
@@ -6323,7 +6361,7 @@ Transcript writes are failing (disk full — ENOSPC) · recent messages may not 
 The warning appears at different points depending on the error:
 
 * On the first failure for conditions that don't clear on their own: a full disk, an exceeded disk quota, a read-only filesystem, a path over the filesystem's length limit, or, on macOS and Linux, a permission error
-* After repeated failures spanning at least a minute for everything else, including permission errors on Windows, where an antivirus scan can fail a single write that then succeeds on retry
+* After repeated failures spanning at least a minute for most other errors, including permission errors on Windows
 
 Before v2.1.217, Claude Code dropped the failing writes without a warning, and a later `--resume` missing recent messages was the first sign.
 
