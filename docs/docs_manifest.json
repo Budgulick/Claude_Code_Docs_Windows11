@@ -1419,8 +1419,8 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2027-01-01T21:37:38.061548",
-    "fetch_duration_seconds": 127.193681,
+    "last_fetch_completed": "2027-01-02T05:03:05.235522",
+    "fetch_duration_seconds": 127.493557,
     "total_pages_discovered": 236,
     "pages_fetched_successfully": 237,
     "pages_failed": 0,
@@ -1430,7 +1430,7 @@
     "total_files": 236,
     "fetch_tool_version": "3.0"
   },
-  "last_updated": "2027-01-01T21:37:38.061576",
+  "last_updated": "2027-01-02T05:03:05.235547",
   "base_url": "https://raw.githubusercontent.com/Budgulick/Claude_Code_Docs_Windows11/main/docs/",
   "github_repository": "Budgulick/Claude_Code_Docs_Windows11",
   "github_ref": "main",
